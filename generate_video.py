@@ -5,10 +5,12 @@ Generates the 60-second vertical fantasy pilot "The Star-Weaver's Path"
 from 8 AI-generated keyframe stills, a synthesized ambient pad, and ffmpeg.
 
 Pipeline:
-  1. Generate 8 keyframe images with the `gemini-api` image CLI
-     (model nano-banana-2.1, --aspect-ratio 9:16). Shot 1 is generated
-     first; shots 2-8 pass shot 1 as reference image (-i) and repeat the
-     identical character tag so the traveller stays consistent.
+  1. Use the 8 keyframe images in ../frames/shot01.png .. shot08.png
+     (original AI-generated stills, made by the agent's image-generation
+     pipeline with the shot-1 image as the character reference so the
+     traveller stays consistent; the Gemini image API was tried first and
+     returns 0 requests/day on this key's Free Tier, so the script reuses
+     existing frames and only calls `gemini-api image` for a missing one).
   2. Synthesize 60 s of ambient synth-pad audio (44.1 kHz, 16-bit PCM):
      numpy if available, otherwise pure stdlib (math + wave).
   3. Assemble video.mp4 with ffmpeg: slow Ken Burns zoompan on every
